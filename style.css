@@ -1,0 +1,109 @@
+/* ── Reset ── */
+* { box-sizing: border-box; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* ── Zoom Controls (fixed top-right) ── */
+.zoom-controls {
+    position: fixed;
+    top: 8px;
+    right: 12px;
+    z-index: 9999;
+    display: flex;
+    gap: 6px;
+}
+
+/* Zoom buttons — scoped so they DON'T get overridden by global button style */
+.zoom-controls .zoom-btn {
+    background: #1f4b6e !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 6px 16px !important;
+    font-size: 20px !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    line-height: 1;
+    width: auto !important;
+}
+
+.zoom-controls .zoom-btn:active {
+    transform: scale(0.95);
+}
+
+/* ── Container ── */
+.container {
+    width: 95vw;
+    max-width: 520px;
+    margin: 50px auto 20px auto;
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+}
+
+/* ── Zoom Wrapper ── */
+#zoom-wrapper {
+    transform-origin: top center;
+    transition: transform 0.2s ease;
+}
+
+/* ── STOP Button ── */
+.stop-btn {
+    background: #1f4b6e;
+    color: #ffffff;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 10px;
+    user-select: none;
+}
+
+.stop-btn:active {
+    transform: scale(0.95);
+}
+
+/* ── Grid ── */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+/* ── Sound Buttons (global) ── */
+button {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 4px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* ── Colors ── */
+.green  { background: #28a745; }
+.yellow { background: #ffe600; }
+.orange { background: #ff8c00; }
+.blue   { background: #2ecbff; }
+.red    { background: #e53935; color: #ffffff; }
+
+/* ── Responsive ── */
+@media (max-width: 400px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+    button { font-size: 10px; padding: 6px 2px; }
+}
